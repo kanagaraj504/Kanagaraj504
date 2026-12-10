@@ -426,7 +426,7 @@ function initPublications() {
   render();
 }
 
-/* ---------- Subtle Aerosol Dispersion Canvas ---------- */
+/* ---------- Multi-Modal Atmospheric Aerosol Dispersion Canvas ---------- */
 function initAerosolCanvas() {
   const canvas = document.getElementById("aerosol-canvas");
   if (!canvas) return;
@@ -439,12 +439,15 @@ function initAerosolCanvas() {
   let particles = [];
   let rafId = null;
   const mouse = { x: -9999, y: -9999 };
-  canvas.parentElement?.addEventListener('mousemove', (e) => {
+  canvas.parentElement?.addEventListener("mousemove", (e) => {
     const r = canvas.getBoundingClientRect();
     mouse.x = e.clientX - r.left;
     mouse.y = e.clientY - r.top;
   });
-  canvas.parentElement?.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+  canvas.parentElement?.addEventListener("mouseleave", () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -453,14 +456,20 @@ function initAerosolCanvas() {
     canvas.height = rect.height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.max(18, Math.min(38, Math.floor(rect.width / 36)));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * rect.width,
-      y: Math.random() * rect.height,
-      r: 1.4 + Math.random() * 2.4,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.22
-    }));
+    const count = Math.max(24, Math.min(48, Math.floor(rect.width / 28)));
+    particles = Array.from({ length: count }, (_, idx) => {
+      const modeRoll = idx % 10;
+      const mode = modeRoll < 6 ? "ufp" : (modeRoll < 9 ? "acc" : "coarse");
+      const r = mode === "ufp" ? (1.2 + Math.random() * 1.4) : (mode === "acc" ? (2.2 + Math.random() * 1.4) : (3.4 + Math.random() * 1.5));
+      return {
+        x: Math.random() * rect.width,
+        y: Math.random() * rect.height,
+        r,
+        mode,
+        vx: 0.12 + (Math.random() - 0.3) * 0.28,
+        vy: (Math.random() - 0.5) * 0.24
+      };
+    });
   }
 
   function step() {
@@ -472,8 +481,13 @@ function initAerosolCanvas() {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const dotColor = isDark ? "rgba(45, 212, 191, 0.30)" : "rgba(13, 148, 136, 0.22)";
-    const lineColor = isDark ? "rgba(56, 189, 248, 0.08)" : "rgba(11, 45, 92, 0.06)";
+    const colors = {
+      ufp: isDark ? "rgba(45, 212, 191, 0.38)" : "rgba(13, 148, 136, 0.28)",
+      acc: isDark ? "rgba(56, 189, 248, 0.30)" : "rgba(11, 45, 92, 0.20)",
+      coarse: isDark ? "rgba(245, 158, 11, 0.28)" : "rgba(180, 83, 9, 0.20)"
+    };
+    const lineColor = isDark ? "rgba(56, 189, 248, 0.10)" : "rgba(11, 45, 92, 0.07)";
+    const mouseLineColor = isDark ? "rgba(45, 212, 191, 0.24)" : "rgba(13, 148, 136, 0.18)";
 
     ctx.clearRect(0, 0, w, h);
 
@@ -481,20 +495,29 @@ function initAerosolCanvas() {
       const p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.x > w + 10) p.x = -10;
+      if (p.x < -10) p.x = w + 10;
       if (p.y < 0 || p.y > h) p.vy *= -1;
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = dotColor;
+      ctx.fillStyle = colors[p.mode];
       ctx.fill();
+
+      const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (md < 145) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = mouseLineColor;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
 
       for (let j = i + 1; j < particles.length; j++) {
         const q = particles[j];
-        const dx = p.x - q.x;
-        const dy = p.y - q.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 130) {
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < 125) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
@@ -524,6 +547,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initRevealAnimations();
   initHeroCounters();
   initPodcastEmbed();
+  initParticleScale();
   initAerosolCanvas();
 
   document.querySelectorAll(".copy-btn").forEach((btn) => {
@@ -1695,5 +1719,19 @@ function initPodcastEmbed() {
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     wrap.replaceChildren(iframe);
+  });
+}
+
+/* ---------- Particle Size Scale Interactivity ---------- */
+function initParticleScale() {
+  const bins = document.querySelectorAll(".scale-bin");
+  const detailEl = document.getElementById("scale-detail");
+  if (!bins.length || !detailEl) return;
+  bins.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      bins.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (btn.dataset.detail) detailEl.textContent = btn.dataset.detail;
+    });
   });
 }

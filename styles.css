@@ -1580,6 +1580,197 @@ a:hover {
   }
 }
 
+/* ---------- Atmospheric & Air-Pollution Theme Enhancements ---------- */
+.hero-section {
+  background: linear-gradient(180deg, rgba(13, 148, 136, 0.04) 0%, transparent 65%);
+}
+
+[data-theme="dark"] .hero-section {
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.05) 0%, rgba(11, 17, 32, 0.2) 70%);
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 15%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] .hero-section::after {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+}
+
+.hero-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 76px;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--primary);
+}
+
+.horizon-haze {
+  fill: var(--accent);
+  opacity: 0.06;
+}
+
+.horizon-silhouette {
+  fill: var(--primary);
+  opacity: 0.075;
+}
+
+[data-theme="dark"] .horizon-silhouette {
+  fill: #38bdf8;
+  opacity: 0.09;
+}
+
+.horizon-beacon {
+  fill: var(--warm);
+  opacity: 0.7;
+  animation: pulseRing 2.6s ease infinite;
+}
+
+.spectrum-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.spectrum-chip {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(13, 148, 136, 0.22);
+}
+
+/* Particle Size Spectrum Scale */
+.particle-scale {
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.35rem;
+  border-left: 4px solid var(--accent);
+}
+
+.scale-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.scale-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.scale-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.scale-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.scale-bin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.scale-bin strong {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--primary);
+}
+
+.scale-bin span {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+.scale-bin:hover,
+.scale-bin.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.scale-dot {
+  border-radius: 50%;
+  display: inline-block;
+  margin-bottom: 0.15rem;
+}
+
+.scale-dot-ufp { width: 6px; height: 6px; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.scale-dot-pm1 { width: 9px; height: 9px; background: #0284c7; }
+.scale-dot-pm25 { width: 13px; height: 13px; background: var(--primary); }
+.scale-dot-pm10 { width: 17px; height: 17px; background: var(--warm); opacity: 0.85; }
+.scale-dot-hair { width: 22px; height: 22px; border: 2px dashed var(--text-muted); background: transparent; }
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.pillar-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pillar-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+@media (max-width: 900px) {
+  .scale-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ---------- Professional Polish, Keyframes & Scroll Motion ---------- */
 .scroll-progress {
   position: fixed;

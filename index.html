@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
 
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b2d5c%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2718%27 fill=%27none%27 stroke=%27%232dd4bf%27 stroke-width=%273%27 stroke-dasharray=%2718 8%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%277%27 fill=%27%232dd4bf%27/%3E%3Ccircle cx=%2749%27 cy=%2722%27 r=%273.5%27 fill=%27%23f59e0b%27/%3E%3Ccircle cx=%2717%27 cy=%2744%27 r=%273%27 fill=%27%2338bdf8%27/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./script.js" defer></script>
 </head>
@@ -140,6 +141,13 @@
             </div>
           </dl>
 
+          <div class="spectrum-strip" aria-label="Active research spectrum">
+            <span class="spectrum-chip">10-1000 nm UFP</span>
+            <span class="spectrum-chip">PM1 / PM2.5</span>
+            <span class="spectrum-chip">ACTRIS / ICOS</span>
+            <span class="spectrum-chip">SLCP Policy</span>
+          </div>
+
           <div class="hero-metrics" aria-label="Research record highlights">
             <div class="metric-box">
               <span class="metric-value" data-count="16">16</span>
@@ -160,6 +168,13 @@
           </div>
         </aside>
       </div>
+      <!-- Minimalist Atmospheric Horizon: Urban Emissions Corridor to Boreal Flux Tower -->
+      <svg class="hero-horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="horizon-haze" d="M0,98 Q260,72 540,92 T1080,82 T1440,88 L1440,120 L0,120 Z" />
+        <path class="horizon-silhouette" d="M0,120 L0,96 L38,96 L38,76 L58,76 L58,92 L78,92 L78,64 L106,64 L106,90 L132,90 L132,78 L156,78 L156,96 L210,96 L210,70 L236,70 L236,94 L274,94 L274,82 L310,82 L310,98 Q470,104 640,98 L680,98 L694,82 L708,98 L724,98 L740,76 L756,98 L790,98 L806,79 L822,98 L850,98 L868,74 L886,98 L940,98 L956,81 L972,98 L1045,98 L1052,42 L1056,30 L1060,42 L1067,98 L1115,98 L1132,78 L1149,98 L1195,98 L1212,80 L1229,98 L1310,98 Q1380,92 1440,96 L1440,120 Z" />
+        <line x1="1056" y1="30" x2="1056" y2="98" stroke="currentColor" stroke-width="1.5" opacity="0.55" />
+        <circle cx="1056" cy="28" r="3" class="horizon-beacon" />
+      </svg>
     </section>
 
     <!-- Research Overview & Interests -->
@@ -174,9 +189,49 @@
           </p>
         </div>
 
+        <!-- Atmospheric Particle Size Spectrum Card -->
+        <div class="card particle-scale" aria-label="Atmospheric particle size spectrum focus">
+          <div class="scale-header">
+            <span class="scale-title">Atmospheric Particle Size Spectrum (Research Focus)</span>
+            <span class="scale-note" id="scale-detail">10-100 nm nanoparticles penetrate deep alveoli and bloodstream (~600x finer than human hair)</span>
+          </div>
+          <div class="scale-track">
+            <button type="button" class="scale-bin active" data-detail="10-100 nm nanoparticles (nucleation/Aitken mode): ~600x finer than human hair; bypass upper airways to deposit in alveoli and bloodstream.">
+              <span class="scale-dot scale-dot-ufp"></span>
+              <strong>10-100 nm</strong>
+              <span>Nanoparticles (UFP)</span>
+            </button>
+            <button type="button" class="scale-bin" data-detail="0.1-1 um (100-1000 nm) accumulation mode &amp; PM1: dominated by traffic exhaust, biomass burning, and firework emissions.">
+              <span class="scale-dot scale-dot-pm1"></span>
+              <strong>0.1-1 &mu;m</strong>
+              <span>Accumulation / PM1</span>
+            </button>
+            <button type="button" class="scale-bin" data-detail="<= 2.5 um fine particulate matter (PM2.5): key regulatory benchmark linked to cardiovascular and respiratory morbidity.">
+              <span class="scale-dot scale-dot-pm25"></span>
+              <strong>&le; 2.5 &mu;m</strong>
+              <span>Fine Particles (PM2.5)</span>
+            </button>
+            <button type="button" class="scale-bin" data-detail="<= 10 um coarse particulate matter (PM10): road dust resuspension, construction, and crustal aerosols.">
+              <span class="scale-dot scale-dot-pm10"></span>
+              <strong>&le; 10 &mu;m</strong>
+              <span>Coarse Dust (PM10)</span>
+            </button>
+            <button type="button" class="scale-bin scale-bin-ref" data-detail="60-70 um human hair diameter: reference scale showing why ultrafine nanoparticles evade standard filtration.">
+              <span class="scale-dot scale-dot-hair"></span>
+              <strong>~60-70 &mu;m</strong>
+              <span>Human Hair (Ref.)</span>
+            </button>
+          </div>
+        </div>
+
         <div class="pillars-grid">
           <article class="card pillar-card">
-            <span class="pillar-num">01</span>
+            <div class="pillar-head">
+              <span class="pillar-num">01</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="7" r="2"/><circle cx="6" cy="7" r="1.5"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="1.5"/><path d="M14.5 10.5L17.3 8.3M9.8 10.4L7.2 8.1M9.8 13.6L7.5 15.6M14.5 13.6L16.7 15.7"/></svg>
+              </span>
+            </div>
             <h3>Ultrafine &amp; Nanoparticle Dynamics</h3>
             <p>
               Measurement and modelling of 10-1000 nm particles, new particle formation (NPF), growth rates,
@@ -185,7 +240,10 @@
           </article>
 
           <article class="card pillar-card">
-            <span class="pillar-num">02</span>
+            <div class="pillar-head">
+              <span class="pillar-num">02</span>
+              <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></span>
+            </div>
             <h3>Meteorological Controls &amp; SLCPs</h3>
             <p>
               Analysing long-term ACTRIS/ICOS aerosol time series (Hyltemossa &amp; Norunda) linked to land use,
@@ -194,7 +252,10 @@
           </article>
 
           <article class="card pillar-card">
-            <span class="pillar-num">03</span>
+            <div class="pillar-head">
+              <span class="pillar-num">03</span>
+              <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M8 8c-3.5 0-5 2.8-5 6.5C3 18 5.2 20 8 20c1.6 0 2.5-.8 3-2V8H8z"/><path d="M16 8c3.5 0 5 2.8 5 6.5C21 18 18.8 20 16 20c-1.6 0-2.5-.8-3-2V8h3z"/></svg></span>
+            </div>
             <h3>Exposure Assessment &amp; Dosimetry</h3>
             <p>
               Size-resolved human exposure assessment, respiratory tract deposition modelling (MPPD, AirQ+),
@@ -203,7 +264,10 @@
           </article>
 
           <article class="card pillar-card">
-            <span class="pillar-num">04</span>
+            <div class="pillar-head">
+              <span class="pillar-num">04</span>
+              <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 13v.01M9 17v.01"/></svg></span>
+            </div>
             <h3>Air Quality Policy Evaluation</h3>
             <p>
               Real-time empirical evaluation of urban interventions-odd-even traffic restrictions, firework bans,
