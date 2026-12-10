@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./profile.jpg" alt="Dr. Kanagaraj Rajagopal" width="140" />
+
 # Kanagaraj Rajagopal, Ph.D.
 
 **Postdoctoral Fellow · Division of Combustion Physics, Lund University**
