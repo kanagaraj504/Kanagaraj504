@@ -75,9 +75,29 @@ Aerosol scientist with a Ph.D. in Environmental Engineering and ~8 years of rese
 
 ## Media Coverage & Public Impact
 
-Research findings on Delhi's roadside nanoparticles, pediatric respiratory exposure, and Diwali firecracker restrictions have been covered in **48 English and Hindi news articles** (31 English, 17 Hindi/bilingual; 2023–2025) across major national and international outlets.
+Research findings on Delhi's roadside nanoparticles, pediatric respiratory exposure, and Diwali firecracker restrictions have been featured in **48 English and Hindi news articles** (31 English, 17 Hindi/bilingual; 2023–2025) and **podcast interviews**.
 
-### Selected Highlights
+### Featured Podcast Interview
+
+<table>
+  <tr>
+    <td width="300" valign="top">
+      <a href="https://www.youtube.com/watch?v=bwaclBHrYEk&t=1439s">
+        <img src="https://i.ytimg.com/vi/bwaclBHrYEk/hqdefault.jpg" alt="The Foggy Mirror Podcast: Delhi's Toxic Air Crisis" width="280" />
+      </a>
+    </td>
+    <td valign="top">
+      <strong>The Foggy Mirror™ Podcast</strong> · <em>09 Nov 2026</em> · <code>37:54</code><br/>
+      <strong>Delhi's Toxic Air Crisis: Why Winter Is the Worst Time to Live There</strong><br/><br/>
+      Conversation with Dr. Kanagaraj Rajagopal on Delhi's winter smog, AQI monitoring, airborne nano-pollutants and human health (<code>20:00</code>), India's pollution research gaps (<code>23:45</code>), indoor air quality (<code>26:15</code>), and mitigation solutions (<code>30:00</code>).<br/><br/>
+      <a href="https://www.youtube.com/watch?v=bwaclBHrYEk">Watch Full Episode</a> ·
+      <a href="https://www.youtube.com/watch?v=bwaclBHrYEk&t=1439s">Jump to 23:59</a> ·
+      <a href="https://open.spotify.com/show/4nRDB64sky8tv5QOv3ONEp">Listen on Spotify</a>
+    </td>
+  </tr>
+</table>
+
+### Selected News Highlights
 
 | Date | Publication | Language | Headline | Research Study | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- |
