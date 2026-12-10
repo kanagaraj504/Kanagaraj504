@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dr. Kanagaraj Rajagopal — Personal Academic Website Interactivity
+   Dr. Kanagaraj Rajagopal - Personal Academic Website Interactivity
    ========================================================================== */
 
 const PUBLICATIONS = [
@@ -20,10 +20,10 @@ const PUBLICATIONS = [
     typeLabel: "Journal Article",
     authors: "Rajagopal, K., Mohan, V., Sharma, M., Yadav, S.K., Sahu, V., Mishra, R.K., et al.",
     title: "Impact of the odd-even scheme on particulate matter reduction in Delhi traffic intersections",
-    venue: "Particulate Science and Technology, 1–12",
+    venue: "Particulate Science and Technology, 1-12",
     linkLabel: "DOI",
     url: "https://doi.org/10.1080/02726351.2025.2558979",
-    citation: "Rajagopal, K., Mohan, V., Sharma, M., Yadav, S.K., Sahu, V., Mishra, R.K., et al. (2025). Impact of the odd-even scheme on particulate matter reduction in Delhi traffic intersections. Particulate Science and Technology, 1–12. https://doi.org/10.1080/02726351.2025.2558979"
+    citation: "Rajagopal, K., Mohan, V., Sharma, M., Yadav, S.K., Sahu, V., Mishra, R.K., et al. (2025). Impact of the odd-even scheme on particulate matter reduction in Delhi traffic intersections. Particulate Science and Technology, 1-12. https://doi.org/10.1080/02726351.2025.2558979"
   },
   {
     year: 2025,
@@ -97,10 +97,10 @@ const PUBLICATIONS = [
     typeLabel: "Journal Article",
     authors: "Rajagopal, K., Mohan, V. & Mishra, R.K.",
     title: "Are Delhi residents exposed to lesser particle number concentration due to the firework ban in the city?",
-    venue: "Air Quality, Atmosphere & Health, 17, 1617–1627",
+    venue: "Air Quality, Atmosphere & Health, 17, 1617-1627",
     linkLabel: "DOI",
     url: "https://doi.org/10.1007/s11869-024-01532-3",
-    citation: "Rajagopal, K., Mohan, V. & Mishra, R.K. (2024). Are Delhi residents exposed to lesser particle number concentration due to the firework ban in the city? Air Quality, Atmosphere & Health, 17, 1617–1627. https://doi.org/10.1007/s11869-024-01532-3"
+    citation: "Rajagopal, K., Mohan, V. & Mishra, R.K. (2024). Are Delhi residents exposed to lesser particle number concentration due to the firework ban in the city? Air Quality, Atmosphere & Health, 17, 1617-1627. https://doi.org/10.1007/s11869-024-01532-3"
   },
   {
     year: 2023,
@@ -129,11 +129,11 @@ const PUBLICATIONS = [
     type: "chapter",
     typeLabel: "Book Chapter",
     authors: "Yadav, S.K., Rajagopal, K., Priya, A.K. & Sharma, G.D.",
-    title: "Smart waste management and energy extraction from waste in Indian Smart Cities – a review",
-    venue: "In: Contaminants and Clean Technologies, CRC Press, pp. 321–330",
+    title: "Smart waste management and energy extraction from waste in Indian Smart Cities - a review",
+    venue: "In: Contaminants and Clean Technologies, CRC Press, pp. 321-330",
     linkLabel: "",
     url: "",
-    citation: "Yadav, S.K., Rajagopal, K., Priya, A.K. & Sharma, G.D. (2020). Smart waste management and energy extraction from waste in Indian Smart Cities – a review. In: Contaminants and Clean Technologies. CRC Press, pp. 321–330."
+    citation: "Yadav, S.K., Rajagopal, K., Priya, A.K. & Sharma, G.D. (2020). Smart waste management and energy extraction from waste in Indian Smart Cities - a review. In: Contaminants and Clean Technologies. CRC Press, pp. 321-330."
   },
   {
     year: 2019,
@@ -141,21 +141,21 @@ const PUBLICATIONS = [
     typeLabel: "Book Chapter",
     authors: "Yadav, S.K. & Rajagopal, K.",
     title: "Hydroponic treatment system plant for canteen wastewater treatment",
-    venue: "In: Zero Waste, CRC Press, pp. 187–202",
+    venue: "In: Zero Waste, CRC Press, pp. 187-202",
     linkLabel: "DOI",
     url: "https://doi.org/10.1201/9780429059247-12",
-    citation: "Yadav, S.K. & Rajagopal, K. (2019). Hydroponic treatment system plant for canteen wastewater treatment. In: Zero Waste. CRC Press, pp. 187–202. https://doi.org/10.1201/9780429059247-12"
+    citation: "Yadav, S.K. & Rajagopal, K. (2019). Hydroponic treatment system plant for canteen wastewater treatment. In: Zero Waste. CRC Press, pp. 187-202. https://doi.org/10.1201/9780429059247-12"
   },
   {
     year: 2019,
     type: "chapter",
     typeLabel: "Book Chapter",
     authors: "Kumar, P. & Rajagopal, K.",
-    title: "Plastic for sustainability – fundamentals of plastic waste management",
-    venue: "DBH Publishers & Distributors, Vol. 12, pp. 142–144",
+    title: "Plastic for sustainability - fundamentals of plastic waste management",
+    venue: "DBH Publishers & Distributors, Vol. 12, pp. 142-144",
     linkLabel: "",
     url: "",
-    citation: "Kumar, P. & Rajagopal, K. (2019). Plastic for sustainability – fundamentals of plastic waste management. DBH Publishers & Distributors, Vol. 12, pp. 142–144."
+    citation: "Kumar, P. & Rajagopal, K. (2019). Plastic for sustainability - fundamentals of plastic waste management. DBH Publishers & Distributors, Vol. 12, pp. 142-144."
   },
   {
     year: 2023,
@@ -438,6 +438,13 @@ function initAerosolCanvas() {
 
   let particles = [];
   let rafId = null;
+  const mouse = { x: -9999, y: -9999 };
+  canvas.parentElement?.addEventListener('mousemove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+  });
+  canvas.parentElement?.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -513,6 +520,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initPublications();
   initMediaCoverage();
+  initScrollEffects();
+  initRevealAnimations();
+  initHeroCounters();
+  initPodcastEmbed();
   initAerosolCanvas();
 
   document.querySelectorAll(".copy-btn").forEach((btn) => {
@@ -662,7 +673,7 @@ const MEDIA_ARTICLES = [
     "date": "16 Oct 2024",
     "studyKey": "study2",
     "studyShort": "Oct 2024 · Firecracker Ban",
-    "journal": "Air Quality, Atmosphere & Health, 17, 1617–1627",
+    "journal": "Air Quality, Atmosphere & Health, 17, 1617-1627",
     "studyDoi": "https://doi.org/10.1007/s11869-024-01532-3",
     "outlet": "The Times of India",
     "language": "English",
@@ -680,7 +691,7 @@ const MEDIA_ARTICLES = [
     "date": "16 Oct 2024",
     "studyKey": "study2",
     "studyShort": "Oct 2024 · Firecracker Ban",
-    "journal": "Air Quality, Atmosphere & Health, 17, 1617–1627",
+    "journal": "Air Quality, Atmosphere & Health, 17, 1617-1627",
     "studyDoi": "https://doi.org/10.1007/s11869-024-01532-3",
     "outlet": "The Indian Express",
     "language": "English",
@@ -698,7 +709,7 @@ const MEDIA_ARTICLES = [
     "date": "15 Oct 2024",
     "studyKey": "study2",
     "studyShort": "Oct 2024 · Firecracker Ban",
-    "journal": "Air Quality, Atmosphere & Health, 17, 1617–1627",
+    "journal": "Air Quality, Atmosphere & Health, 17, 1617-1627",
     "studyDoi": "https://doi.org/10.1007/s11869-024-01532-3",
     "outlet": "Dainik Jagran (दैनिक जागरण)",
     "language": "Hindi",
@@ -715,7 +726,7 @@ const MEDIA_ARTICLES = [
     "id": 11,
     "date": "05 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "IANS (Indo-Asian News Service)",
@@ -733,7 +744,7 @@ const MEDIA_ARTICLES = [
     "id": 12,
     "date": "05 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Mid-day",
@@ -751,7 +762,7 @@ const MEDIA_ARTICLES = [
     "id": 13,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Gulf News",
@@ -769,7 +780,7 @@ const MEDIA_ARTICLES = [
     "id": 14,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "The Times of India (Delhi)",
@@ -787,7 +798,7 @@ const MEDIA_ARTICLES = [
     "id": 15,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "The Times of India (Nagpur)",
@@ -805,7 +816,7 @@ const MEDIA_ARTICLES = [
     "id": 16,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "CSIR-CRRI (Central Road Research Institute)",
@@ -823,7 +834,7 @@ const MEDIA_ARTICLES = [
     "id": 17,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "ET HealthWorld (The Economic Times)",
@@ -841,7 +852,7 @@ const MEDIA_ARTICLES = [
     "id": 18,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "News9 Live",
@@ -859,7 +870,7 @@ const MEDIA_ARTICLES = [
     "id": 19,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Business Standard",
@@ -877,7 +888,7 @@ const MEDIA_ARTICLES = [
     "id": 20,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "The Siasat Daily",
@@ -895,7 +906,7 @@ const MEDIA_ARTICLES = [
     "id": 21,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Lokmat Times",
@@ -913,7 +924,7 @@ const MEDIA_ARTICLES = [
     "id": 22,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Janta Se Rishta",
@@ -931,7 +942,7 @@ const MEDIA_ARTICLES = [
     "id": 23,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Dainik Bhaskar Live (Bhaskar Live)",
@@ -949,7 +960,7 @@ const MEDIA_ARTICLES = [
     "id": 24,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Glamsham",
@@ -967,7 +978,7 @@ const MEDIA_ARTICLES = [
     "id": 25,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Amrit Vichar (अमृत विचार)",
@@ -985,13 +996,13 @@ const MEDIA_ARTICLES = [
     "id": 26,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Eastern Mirror Nagaland",
     "language": "English",
     "langGroup": "english",
-    "headline": "Nanoparticle Emissions From Vehicles in Delhi May Raise Health Risks — Study",
+    "headline": "Nanoparticle Emissions From Vehicles in Delhi May Raise Health Risks - Study",
     "englishTranslation": "",
     "authorNamed": false,
     "verificationNote": "Research study coverage / wire",
@@ -1003,7 +1014,7 @@ const MEDIA_ARTICLES = [
     "id": 27,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Jansatta (जनसत्ता)",
@@ -1021,7 +1032,7 @@ const MEDIA_ARTICLES = [
     "id": 28,
     "date": "04 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "MSN / LiveHindustan (English Translation)",
@@ -1039,7 +1050,7 @@ const MEDIA_ARTICLES = [
     "id": 29,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Business Telegraph (Telegraph UK)",
@@ -1057,7 +1068,7 @@ const MEDIA_ARTICLES = [
     "id": 30,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "PTI / Construction World",
@@ -1075,7 +1086,7 @@ const MEDIA_ARTICLES = [
     "id": 31,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "PTI Bhasha (पीटीआई भाषा)",
@@ -1093,7 +1104,7 @@ const MEDIA_ARTICLES = [
     "id": 32,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Moneycontrol",
@@ -1111,7 +1122,7 @@ const MEDIA_ARTICLES = [
     "id": 33,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "The Indian Express",
@@ -1129,7 +1140,7 @@ const MEDIA_ARTICLES = [
     "id": 34,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "The Economic Times",
@@ -1147,7 +1158,7 @@ const MEDIA_ARTICLES = [
     "id": 35,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "ET Auto (The Economic Times)",
@@ -1165,7 +1176,7 @@ const MEDIA_ARTICLES = [
     "id": 36,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Hindustan (हिन्दुस्तान)",
@@ -1183,7 +1194,7 @@ const MEDIA_ARTICLES = [
     "id": 37,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "ThePrint Hindi (द प्रिंट हिन्दी)",
@@ -1201,7 +1212,7 @@ const MEDIA_ARTICLES = [
     "id": 38,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "NewsClick Hindi (न्यूज़क्लिक)",
@@ -1219,7 +1230,7 @@ const MEDIA_ARTICLES = [
     "id": 39,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Navbharat Times (नवभारत टाइम्स)",
@@ -1237,7 +1248,7 @@ const MEDIA_ARTICLES = [
     "id": 40,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "The Patriot",
@@ -1255,7 +1266,7 @@ const MEDIA_ARTICLES = [
     "id": 41,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Climate Samurai",
@@ -1273,7 +1284,7 @@ const MEDIA_ARTICLES = [
     "id": 42,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Hindi Nav Samachar (नवसंचार समाचार)",
@@ -1291,7 +1302,7 @@ const MEDIA_ARTICLES = [
     "id": 43,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "LatestLY Hindi (LatestLY हिन्दी)",
@@ -1309,7 +1320,7 @@ const MEDIA_ARTICLES = [
     "id": 44,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Dynamite News (डाइनामाइट न्यूज़)",
@@ -1327,7 +1338,7 @@ const MEDIA_ARTICLES = [
     "id": 45,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "IBC24",
@@ -1345,7 +1356,7 @@ const MEDIA_ARTICLES = [
     "id": 46,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "ETV Bharat",
@@ -1363,7 +1374,7 @@ const MEDIA_ARTICLES = [
     "id": 47,
     "date": "03 Oct 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "NewsDrum",
@@ -1381,7 +1392,7 @@ const MEDIA_ARTICLES = [
     "id": 48,
     "date": "04 Aug 2023",
     "studyKey": "study1",
-    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "studyShort": "Aug-Oct 2023 · Roadside UFP Dynamics",
     "journal": "Urban Climate, 51, 101625 (2023)",
     "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
     "outlet": "Dainik Jagran (दैनिक जागरण)",
@@ -1575,4 +1586,114 @@ function initMediaCoverage() {
   }
 
   render();
+}
+
+/* ---------- Scroll Progress, Floating Top & Header Elevation ---------- */
+function initScrollEffects() {
+  const bar = document.getElementById("scroll-progress");
+  const header = document.getElementById("top");
+  const floatTop = document.getElementById("floating-top");
+
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (bar) bar.style.width = `${Math.min(100, (y / max) * 100)}%`;
+    if (header) header.classList.toggle("scrolled", y > 24);
+    if (floatTop) floatTop.classList.toggle("show", y > 480);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+/* ---------- Staggered Scroll Reveal Animations ---------- */
+function initRevealAnimations() {
+  const targets = document.querySelectorAll(
+    ".section-header, .pillar-card, .project-card, .timeline-item, .award-card, .skill-card, .podcast-feature, .media-stat-card, .press-strip, .contact-card"
+  );
+  if (!targets.length) return;
+
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  targets.forEach((el, idx) => {
+    el.classList.add("reveal");
+    el.style.setProperty("--reveal-delay", `${(idx % 4) * 55}ms`);
+  });
+
+  function revealVisible() {
+    const vh = window.innerHeight || 900;
+    targets.forEach((el) => {
+      if (el.classList.contains("is-visible")) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 1.02) {
+        el.classList.add("is-visible");
+      }
+    });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+  window.addEventListener("scroll", revealVisible, { passive: true });
+  revealVisible();
+}
+
+/* ---------- Hero Metric Count-Up ---------- */
+function initHeroCounters() {
+  const counters = document.querySelectorAll(".metric-value[data-count]");
+  if (!counters.length) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return;
+
+  counters.forEach((el) => {
+    const target = parseInt(el.dataset.count || "0", 10);
+    const suffix = el.dataset.suffix || "";
+    if (!target) return;
+    const duration = 850;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.max(1, Math.round(target * eased));
+      el.textContent = `${val}${suffix}`;
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = `${target}${suffix}`;
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ---------- Inline Podcast Player Toggle ---------- */
+function initPodcastEmbed() {
+  const wrap = document.getElementById("podcast-player");
+  if (!wrap) return;
+  const link = wrap.querySelector(".podcast-thumb-link");
+  const embedUrl = wrap.dataset.embedUrl;
+  if (!link || !embedUrl) return;
+
+  link.addEventListener("click", (e) => {
+    if (window.location.protocol === "file:") return; // on file:// open YouTube directly to avoid Error 153
+    e.preventDefault();
+    const iframe = document.createElement("iframe");
+    iframe.className = "podcast-iframe";
+    iframe.src = embedUrl;
+    iframe.title = "The Foggy Mirror Podcast: Delhi's Toxic Air Crisis";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    wrap.replaceChildren(iframe);
+  });
 }
