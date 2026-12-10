@@ -840,12 +840,24 @@ a:hover {
 .pub-title {
   font-size: 1.06rem;
   font-weight: 600;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.pub-authors {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  margin-bottom: 0.22rem;
+}
+
+.pub-authors strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .pub-venue {
-  font-size: 0.9rem;
-  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--primary);
 }
 
 .pub-actions {
@@ -936,6 +948,71 @@ a:hover {
 .edu-stack {
   display: grid;
   gap: 1rem;
+}
+
+.teaching-list {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.teaching-list strong {
+  color: var(--text);
+}
+
+.award-banner {
+  padding: 1.35rem 1.55rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-left: 4px solid var(--warm);
+}
+
+.award-banner h3 {
+  font-size: 1.15rem;
+  margin: 0.2rem 0 0.25rem;
+}
+
+.award-years {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.award-years span {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.72rem;
+  border-radius: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--warm);
+}
+
+.sub-card-heading {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 1.35rem 0 0.65rem;
+}
+
+.contact-email-block {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.contact-email-block:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 /* ---------- Service & Toolkit ---------- */

@@ -4,144 +4,180 @@
 
 const PUBLICATIONS = [
   {
-    year: 2025,
+    year: 2026,
     type: "journal",
     typeLabel: "Journal Article",
-    title: "Influence of local meteorology and gaseous pollutant emissions on atmospheric nanoparticle concentrations in a pedestrian way in urban region",
-    venue: "Atmospheric Pollution Research",
+    authors: "Rajagopal, K., Gupta, A., Gupta, A., Jha, S., Sharma, M. & Mishra, R.K.",
+    title: "Air quality management during the G20 summit: strategies for urban pollution reduction",
+    venue: "Environmental Monitoring and Assessment, 198, 795",
     linkLabel: "DOI",
-    url: "https://doi.org/10.1016/j.apr.2024.102358",
-    citation: "Rajagopal, K., et al. (2025). Influence of local meteorology and gaseous pollutant emissions on atmospheric nanoparticle concentrations in a pedestrian way in urban region. Atmospheric Pollution Research. https://doi.org/10.1016/j.apr.2024.102358"
+    url: "https://doi.org/10.1007/s10661-026-15624-3",
+    citation: "Rajagopal, K., Gupta, A., Gupta, A., Jha, S., Sharma, M. & Mishra, R.K. (2026). Air quality management during the G20 summit: strategies for urban pollution reduction. Environmental Monitoring and Assessment, 198, 795. https://doi.org/10.1007/s10661-026-15624-3"
   },
   {
     year: 2025,
     type: "journal",
     typeLabel: "Journal Article",
+    authors: "Rajagopal, K., Mohan, V., Sharma, M., Yadav, S.K., Sahu, V., Mishra, R.K., et al.",
     title: "Impact of the odd-even scheme on particulate matter reduction in Delhi traffic intersections",
-    venue: "Particulate Science and Technology",
+    venue: "Particulate Science and Technology, 1–12",
     linkLabel: "DOI",
     url: "https://doi.org/10.1080/02726351.2025.2558979",
-    citation: "Rajagopal, K., et al. (2025). Impact of the odd-even scheme on particulate matter reduction in Delhi traffic intersections. Particulate Science and Technology. https://doi.org/10.1080/02726351.2025.2558979"
+    citation: "Rajagopal, K., Mohan, V., Sharma, M., Yadav, S.K., Sahu, V., Mishra, R.K., et al. (2025). Impact of the odd-even scheme on particulate matter reduction in Delhi traffic intersections. Particulate Science and Technology, 1–12. https://doi.org/10.1080/02726351.2025.2558979"
   },
   {
     year: 2025,
     type: "journal",
     typeLabel: "Journal Article",
+    authors: "Saxena, M., Rajagopal, K. & Mishra, R.K.",
+    title: "Air pollution associated health impact assessment in a higher educational institution of South Asian megacity Delhi",
+    venue: "Aerosol Science and Engineering",
+    linkLabel: "DOI",
+    url: "https://doi.org/10.1007/s41810-025-00337-w",
+    citation: "Saxena, M., Rajagopal, K. & Mishra, R.K. (2025). Air pollution associated health impact assessment in a higher educational institution of South Asian megacity Delhi. Aerosol Science and Engineering. https://doi.org/10.1007/s41810-025-00337-w"
+  },
+  {
+    year: 2025,
+    type: "journal",
+    typeLabel: "Journal Article",
+    authors: "Sharma, K., Goyal, M., Mishra, R.K., Vijayakumar, T., Kumar, P. & Rajagopal, K.",
+    title: "Air quality status and estimated health exposure in major metropolitan Indian cities",
+    venue: "Aerosol Science and Engineering",
+    linkLabel: "DOI",
+    url: "https://doi.org/10.1007/s41810-024-00278-w",
+    citation: "Sharma, K., Goyal, M., Mishra, R.K., Vijayakumar, T., Kumar, P. & Rajagopal, K. (2025). Air quality status and estimated health exposure in major metropolitan Indian cities. Aerosol Science and Engineering. https://doi.org/10.1007/s41810-024-00278-w"
+  },
+  {
+    year: 2024,
+    type: "journal",
+    typeLabel: "Journal Article",
+    authors: "Rajagopal, K., Ramachandran, S. & Mishra, R.K.",
     title: "Traffic-induced nanoparticle emissions and associated respiratory risk analysis using measurements conducted in a roadside environment",
     venue: "Air Quality, Atmosphere & Health",
     linkLabel: "DOI",
     url: "https://doi.org/10.1007/s11869-024-01689-x",
-    citation: "Rajagopal, K., et al. (2025). Traffic-induced nanoparticle emissions and associated respiratory risk analysis using measurements conducted in a roadside environment. Air Quality, Atmosphere & Health. https://doi.org/10.1007/s11869-024-01689-x"
-  },
-  {
-    year: 2025,
-    type: "journal",
-    typeLabel: "Journal Article",
-    title: "Air Pollution Associated Health Impact Assessment in a Higher Educational Institution of South Asian Megacity Delhi",
-    venue: "Aerosol Science and Engineering",
-    linkLabel: "DOI",
-    url: "https://doi.org/10.1007/s41810-025-00337-w",
-    citation: "Rajagopal, K., et al. (2025). Air Pollution Associated Health Impact Assessment in a Higher Educational Institution of South Asian Megacity Delhi. Aerosol Science and Engineering. https://doi.org/10.1007/s41810-025-00337-w"
-  },
-  {
-    year: 2025,
-    type: "journal",
-    typeLabel: "Journal Article",
-    title: "Air Quality Status and Estimated Health Exposure in Major Metropolitan Indian Cities",
-    venue: "Aerosol Science and Engineering",
-    linkLabel: "DOI",
-    url: "https://doi.org/10.1007/s41810-024-00278-w",
-    citation: "Rajagopal, K., et al. (2025). Air Quality Status and Estimated Health Exposure in Major Metropolitan Indian Cities. Aerosol Science and Engineering. https://doi.org/10.1007/s41810-024-00278-w"
+    citation: "Rajagopal, K., Ramachandran, S. & Mishra, R.K. (2024). Traffic-induced nanoparticle emissions and associated respiratory risk analysis using measurements conducted in a roadside environment. Air Quality, Atmosphere & Health. https://doi.org/10.1007/s11869-024-01689-x"
   },
   {
     year: 2024,
     type: "journal",
     typeLabel: "Journal Article",
+    authors: "Rajagopal, K., Ramachandran, S. & Mishra, R.K.",
+    title: "Influence of local meteorology and gaseous emission on atmospheric nanoparticle concentrations in the pedestrian way in the urban region",
+    venue: "Atmospheric Pollution Research, 102358",
+    linkLabel: "DOI",
+    url: "https://doi.org/10.1016/j.apr.2024.102358",
+    citation: "Rajagopal, K., Ramachandran, S. & Mishra, R.K. (2024). Influence of local meteorology and gaseous emission on atmospheric nanoparticle concentrations in the pedestrian way in the urban region. Atmospheric Pollution Research, 102358. https://doi.org/10.1016/j.apr.2024.102358"
+  },
+  {
+    year: 2024,
+    type: "journal",
+    typeLabel: "Journal Article",
+    authors: "Rajagopal, K., Ramachandran, S. & Mishra, R.K.",
     title: "Seasonal variation of particle number concentration in a busy urban street with exposure assessment and deposition in human respiratory tract",
-    venue: "Chemosphere",
+    venue: "Chemosphere, 366, 143470",
     linkLabel: "DOI",
     url: "https://doi.org/10.1016/j.chemosphere.2024.143470",
-    citation: "Rajagopal, K., et al. (2024). Seasonal variation of particle number concentration in a busy urban street with exposure assessment and deposition in human respiratory tract. Chemosphere. https://doi.org/10.1016/j.chemosphere.2024.143470"
+    citation: "Rajagopal, K., Ramachandran, S. & Mishra, R.K. (2024). Seasonal variation of particle number concentration in a busy urban street with exposure assessment and deposition in human respiratory tract. Chemosphere, 366, 143470. https://doi.org/10.1016/j.chemosphere.2024.143470"
   },
   {
     year: 2024,
     type: "journal",
     typeLabel: "Journal Article",
-    title: "Size resolved particle contribution to vehicle induced ultrafine particle number concentration in a metropolitan curbside region",
-    venue: "Atmospheric Environment",
+    authors: "Rajagopal, K., Ramachandran, S. & Mishra, R.K.",
+    title: "Size-resolved particle contribution to vehicle-induced ultrafine particle number concentration in a metropolitan curbside region",
+    venue: "Atmospheric Environment, 337, 120773",
     linkLabel: "DOI",
     url: "https://doi.org/10.1016/j.atmosenv.2024.120773",
-    citation: "Rajagopal, K., et al. (2024). Size resolved particle contribution to vehicle induced ultrafine particle number concentration in a metropolitan curbside region. Atmospheric Environment. https://doi.org/10.1016/j.atmosenv.2024.120773"
+    citation: "Rajagopal, K., Ramachandran, S. & Mishra, R.K. (2024). Size-resolved particle contribution to vehicle-induced ultrafine particle number concentration in a metropolitan curbside region. Atmospheric Environment, 337, 120773. https://doi.org/10.1016/j.atmosenv.2024.120773"
   },
   {
     year: 2024,
     type: "journal",
     typeLabel: "Journal Article",
+    authors: "Rajagopal, K., Mohan, V. & Mishra, R.K.",
     title: "Are Delhi residents exposed to lesser particle number concentration due to the firework ban in the city?",
-    venue: "Air Quality, Atmosphere & Health",
+    venue: "Air Quality, Atmosphere & Health, 17, 1617–1627",
     linkLabel: "DOI",
     url: "https://doi.org/10.1007/s11869-024-01532-3",
-    citation: "Rajagopal, K., et al. (2024). Are Delhi residents exposed to lesser particle number concentration due to the firework ban in the city? Air Quality, Atmosphere & Health. https://doi.org/10.1007/s11869-024-01532-3"
+    citation: "Rajagopal, K., Mohan, V. & Mishra, R.K. (2024). Are Delhi residents exposed to lesser particle number concentration due to the firework ban in the city? Air Quality, Atmosphere & Health, 17, 1617–1627. https://doi.org/10.1007/s11869-024-01532-3"
   },
   {
     year: 2023,
     type: "journal",
     typeLabel: "Journal Article",
+    authors: "Rajagopal, K., Ramachandran, S. & Mishra, R.K.",
     title: "Roadside measurements of nanoparticles and their dynamics in relation to traffic sources in Delhi: Impact of restrictions and pollution events",
-    venue: "Urban Climate",
+    venue: "Urban Climate, 51, 101625",
     linkLabel: "DOI",
     url: "https://doi.org/10.1016/j.uclim.2023.101625",
-    citation: "Rajagopal, K., et al. (2023). Roadside measurements of nanoparticles and their dynamics in relation to traffic sources in Delhi: Impact of restrictions and pollution events. Urban Climate. https://doi.org/10.1016/j.uclim.2023.101625"
+    citation: "Rajagopal, K., Ramachandran, S. & Mishra, R.K. (2023). Roadside measurements of nanoparticles and their dynamics in relation to traffic sources in Delhi: Impact of restrictions and pollution events. Urban Climate, 51, 101625. https://doi.org/10.1016/j.uclim.2023.101625"
   },
   {
     year: 2025,
-    type: "other",
+    type: "chapter",
     typeLabel: "Book Chapter",
-    title: "Fuel Usage Policy Implementation Toward Sustainability and Household Air Pollution Reduction in Indian Subcontinent: Prediction and Analysis",
-    venue: "Blue Sky Blue Water: Strategies for Protecting Air and Water Quality in the 21st Century",
-    linkLabel: "Scopus",
-    url: "https://www.scopus.com/inward/record.url?eid=2-s2.0-105022231794&partnerID=MN8TOARS",
-    citation: "Rajagopal, K., et al. (2025). Fuel Usage Policy Implementation Toward Sustainability and Household Air Pollution Reduction in Indian Subcontinent: Prediction and Analysis. In Blue Sky Blue Water: Strategies for Protecting Air and Water Quality in the 21st Century."
+    authors: "Goyal, M., Sharma, K., Mishra, R.K., Kumar, T.V. & Rajagopal, K.",
+    title: "Fuel usage policy implementation toward sustainability and household air pollution reduction in Indian Subcontinent",
+    venue: "In: Gautam, S. et al. (Eds.), Blue Sky, Blue Water, Springer, Cham",
+    linkLabel: "DOI",
+    url: "https://doi.org/10.1007/978-3-031-82559-0_7",
+    citation: "Goyal, M., Sharma, K., Mishra, R.K., Kumar, T.V. & Rajagopal, K. (2025). Fuel usage policy implementation toward sustainability and household air pollution reduction in Indian Subcontinent. In: Gautam, S. et al. (Eds.), Blue Sky, Blue Water. Springer, Cham. https://doi.org/10.1007/978-3-031-82559-0_7"
   },
   {
-    year: 2025,
-    type: "other",
-    typeLabel: "Conference Chapter",
-    title: "Measurements of Size-Resolved Nanoparticle Concentration and Its Distribution in Polluted Urban Environment During Induced Firework Event",
-    venue: "Lecture Notes in Civil Engineering (Springer)",
-    linkLabel: "DOI",
-    url: "https://doi.org/10.1007/978-981-96-2359-4_24",
-    citation: "Rajagopal, K., et al. (2025). Measurements of Size-Resolved Nanoparticle Concentration and Its Distribution in Polluted Urban Environment During Induced Firework Event. Lecture Notes in Civil Engineering. https://doi.org/10.1007/978-981-96-2359-4_24"
-  },
-  {
-    year: 2025,
-    type: "other",
-    typeLabel: "Conference Chapter",
-    title: "Traffic-Induced Ultrafine Particle Concentration in Megacity Delhi",
-    venue: "Lecture Notes in Civil Engineering (Springer)",
-    linkLabel: "DOI",
-    url: "https://doi.org/10.1007/978-981-96-2359-4_8",
-    citation: "Rajagopal, K., et al. (2025). Traffic-Induced Ultrafine Particle Concentration in Megacity Delhi. Lecture Notes in Civil Engineering. https://doi.org/10.1007/978-981-96-2359-4_8"
+    year: 2020,
+    type: "chapter",
+    typeLabel: "Book Chapter",
+    authors: "Yadav, S.K., Rajagopal, K., Priya, A.K. & Sharma, G.D.",
+    title: "Smart waste management and energy extraction from waste in Indian Smart Cities – a review",
+    venue: "In: Contaminants and Clean Technologies, CRC Press, pp. 321–330",
+    linkLabel: "",
+    url: "",
+    citation: "Yadav, S.K., Rajagopal, K., Priya, A.K. & Sharma, G.D. (2020). Smart waste management and energy extraction from waste in Indian Smart Cities – a review. In: Contaminants and Clean Technologies. CRC Press, pp. 321–330."
   },
   {
     year: 2019,
-    type: "other",
+    type: "chapter",
     typeLabel: "Book Chapter",
-    title: "Hydroponic Treatment System Plant for Canteen Wastewater Treatment in Park College of Technology",
-    venue: "Zero Waste (CRC Press)",
+    authors: "Yadav, S.K. & Rajagopal, K.",
+    title: "Hydroponic treatment system plant for canteen wastewater treatment",
+    venue: "In: Zero Waste, CRC Press, pp. 187–202",
     linkLabel: "DOI",
     url: "https://doi.org/10.1201/9780429059247-12",
-    citation: "Yadav, S. K., & Rajagopal, K. (2019). Hydroponic Treatment System Plant for Canteen Wastewater Treatment in Park College of Technology. In Zero Waste. CRC Press. https://doi.org/10.1201/9780429059247-12"
+    citation: "Yadav, S.K. & Rajagopal, K. (2019). Hydroponic treatment system plant for canteen wastewater treatment. In: Zero Waste. CRC Press, pp. 187–202. https://doi.org/10.1201/9780429059247-12"
   },
   {
-    year: 2018,
-    type: "other",
-    typeLabel: "Preprint",
-    title: "Solar Energy as a Tool for Waste Water Treatment",
-    venue: "SSRN",
+    year: 2019,
+    type: "chapter",
+    typeLabel: "Book Chapter",
+    authors: "Kumar, P. & Rajagopal, K.",
+    title: "Plastic for sustainability – fundamentals of plastic waste management",
+    venue: "DBH Publishers & Distributors, Vol. 12, pp. 142–144",
+    linkLabel: "",
+    url: "",
+    citation: "Kumar, P. & Rajagopal, K. (2019). Plastic for sustainability – fundamentals of plastic waste management. DBH Publishers & Distributors, Vol. 12, pp. 142–144."
+  },
+  {
+    year: 2023,
+    type: "conference",
+    typeLabel: "Conference Proceedings",
+    authors: "Rajagopal, K., Ramachandran, S. & Mishra, R.K.",
+    title: "Traffic-induced ultrafine particle concentration in megacity Delhi",
+    venue: "Lecture Notes in Civil Engineering, 582, Springer",
     linkLabel: "DOI",
-    url: "https://doi.org/10.2139/ssrn.3299302",
-    citation: "Rajagopal, K. (2018). Solar Energy as a Tool for Waste Water Treatment. SSRN. https://doi.org/10.2139/ssrn.3299302"
+    url: "https://doi.org/10.1007/978-981-96-2359-4_8",
+    citation: "Rajagopal, K., Ramachandran, S. & Mishra, R.K. (2023). Traffic-induced ultrafine particle concentration in megacity Delhi. Lecture Notes in Civil Engineering, 582, Springer. https://doi.org/10.1007/978-981-96-2359-4_8"
+  },
+  {
+    year: 2022,
+    type: "conference",
+    typeLabel: "Conference Proceedings",
+    authors: "Rajagopal, K., Ramachandran, S. & Mishra, R.K.",
+    title: "Measurements of size-resolved nanoparticle concentration and its distribution in polluted urban environment during induced firework event",
+    venue: "Lecture Notes in Civil Engineering, 582, Springer",
+    linkLabel: "DOI",
+    url: "https://doi.org/10.1007/978-981-96-2359-4_24",
+    citation: "Rajagopal, K., Ramachandran, S. & Mishra, R.K. (2022). Measurements of size-resolved nanoparticle concentration and its distribution in polluted urban environment during induced firework event. Lecture Notes in Civil Engineering, 582, Springer. https://doi.org/10.1007/978-981-96-2359-4_24"
   }
 ];
 
@@ -232,6 +268,23 @@ function initNavigation() {
   sections.forEach((sec) => observer.observe(sec));
 }
 
+/* ---------- Helper: Highlight Author Safely ---------- */
+function buildAuthorsNode(authorsText) {
+  const p = document.createElement("p");
+  p.className = "pub-authors";
+  const target = "Rajagopal, K.";
+  const parts = authorsText.split(target);
+  parts.forEach((part, idx) => {
+    if (part) p.append(document.createTextNode(part));
+    if (idx < parts.length - 1) {
+      const strong = document.createElement("strong");
+      strong.textContent = target;
+      p.append(strong);
+    }
+  });
+  return p;
+}
+
 /* ---------- Publications Filter & Rendering ---------- */
 function initPublications() {
   const listEl = document.getElementById("pub-list");
@@ -273,21 +326,26 @@ function initPublications() {
     titleEl.className = "pub-title";
     titleEl.textContent = pub.title;
 
+    const authorsEl = buildAuthorsNode(pub.authors);
+
     const venueEl = document.createElement("p");
     venueEl.className = "pub-venue";
     venueEl.textContent = pub.venue;
 
-    info.append(badges, titleEl, venueEl);
+    info.append(badges, titleEl, authorsEl, venueEl);
 
     const actions = document.createElement("div");
     actions.className = "pub-actions";
 
-    const link = document.createElement("a");
-    link.className = "btn btn-primary btn-sm";
-    link.href = pub.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = `${pub.linkLabel} ↗`;
+    if (pub.url) {
+      const link = document.createElement("a");
+      link.className = "btn btn-primary btn-sm";
+      link.href = pub.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = `${pub.linkLabel} ↗`;
+      actions.append(link);
+    }
 
     const citeBtn = document.createElement("button");
     citeBtn.type = "button";
@@ -297,7 +355,7 @@ function initPublications() {
       copyText(pub.citation, "Citation copied to clipboard");
     });
 
-    actions.append(link, citeBtn);
+    actions.append(citeBtn);
     article.append(info, actions);
     return article;
   }
@@ -308,10 +366,11 @@ function initPublications() {
       const matchType = state.type === "all" || pub.type === state.type;
       const matchYear =
         state.year === "all" ||
-        (state.year === "earlier" ? pub.year <= 2019 : String(pub.year) === state.year);
+        (state.year === "earlier" ? pub.year <= 2022 : String(pub.year) === state.year);
       const matchQuery =
         !q ||
         pub.title.toLowerCase().includes(q) ||
+        pub.authors.toLowerCase().includes(q) ||
         pub.venue.toLowerCase().includes(q) ||
         pub.typeLabel.toLowerCase().includes(q) ||
         String(pub.year).includes(q);
@@ -320,7 +379,7 @@ function initPublications() {
 
     listEl.replaceChildren(...filtered.map(createPubCard));
     if (countEl) {
-      countEl.textContent = `Showing ${filtered.length} of ${PUBLICATIONS.length} verified works`;
+      countEl.textContent = `Showing ${filtered.length} of ${PUBLICATIONS.length} publications`;
     }
     if (emptyEl) {
       emptyEl.classList.toggle("hidden", filtered.length > 0);
@@ -455,12 +514,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initPublications();
   initAerosolCanvas();
 
-  const copyEmailBtn = document.getElementById("copy-email-btn");
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", () => {
-      copyText("kanagaraj.rajagopal@fysik.lu.se", "Email address copied");
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const value = btn.dataset.copy;
+      const msg = btn.dataset.msg || "Copied to clipboard";
+      if (value) copyText(value, msg);
     });
-  }
+  });
 
   const yearNow = document.getElementById("year-now");
   if (yearNow) {
