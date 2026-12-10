@@ -1278,7 +1278,8 @@ a:hover {
   font-weight: 500;
 }
 
-#media-search {
+#media-search,
+#gal-search {
   width: 100%;
   padding: 0.72rem 1rem 0.72rem 2.7rem;
   border-radius: var(--radius-sm);
@@ -1289,7 +1290,8 @@ a:hover {
   font-size: 0.94rem;
 }
 
-#media-search:focus {
+#media-search:focus,
+#gal-search:focus {
   outline: none;
   border-color: var(--accent);
 }
@@ -2015,5 +2017,194 @@ a:hover {
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+
+/* ---------- Article Pictures Gallery & Lightbox ---------- */
+.media-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.gallery-hero {
+  padding: 2.75rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(13, 148, 136, 0.05) 0%, transparent 100%);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: cardFadeIn 0.35s ease both;
+}
+
+.gallery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.gallery-thumb-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 310px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.gallery-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.gallery-card:hover .gallery-thumb-img {
+  transform: scale(1.02);
+}
+
+.gallery-zoom-pill {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(11, 45, 92, 0.88);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.gallery-card-body {
+  padding: 1.05rem 1.2rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gallery-attribution {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 0.65rem;
+}
+
+/* Lightbox Modal */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(11, 17, 32, 0.88);
+  backdrop-filter: blur(6px);
+  display: none;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+}
+
+.gallery-lightbox.open {
+  display: flex;
+}
+
+.lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #f1f5f9;
+  padding-bottom: 0.75rem;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.lightbox-caption h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin: 0.15rem 0 0;
+}
+
+.lightbox-meta {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.lightbox-btn {
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(19, 28, 49, 0.85);
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  border-color: #2dd4bf;
+  background: rgba(13, 148, 136, 0.28);
+}
+
+.lightbox-stage {
+  flex: 1;
+  overflow: auto;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-thumb-btn {
+    height: 250px;
+  }
+  .lightbox-topbar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

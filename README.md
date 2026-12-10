@@ -77,6 +77,9 @@ Aerosol scientist with a Ph.D. in Environmental Engineering and ~8 years of rese
 
 Research findings on Delhi's roadside nanoparticles, pediatric respiratory exposure, and Diwali firecracker restrictions have been featured in **48 English and Hindi news articles** (31 English, 17 Hindi/bilingual; 2023-2025) and **podcast interviews**.
 
+
+> **Visual Archive:** [Browse all 42 newspaper clippings & screenshots in the Article Pictures Gallery](https://kanagaraj504.github.io/Kanagaraj504/media-gallery.html)
+
 ### Featured Podcast Interview
 
 <table>
