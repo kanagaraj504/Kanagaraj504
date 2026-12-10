@@ -40,6 +40,7 @@
         <a href="#research" class="nav-link">Research</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#publications" class="nav-link">Publications</a>
+        <a href="#media" class="nav-link">Media</a>
         <a href="#experience" class="nav-link">Experience &amp; Teaching</a>
         <a href="#service" class="nav-link">Awards &amp; Skills</a>
         <a href="#contact" class="nav-link">Contact</a>
@@ -377,8 +378,84 @@
       </div>
     </section>
 
+
+    <!-- Media Coverage & Public Impact -->
+    <section class="section section-alt" id="media">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Media Coverage (48)</span>
+          <h2>Research Featured in National &amp; International Media</h2>
+          <p class="section-lead">
+            Public health and policy findings from four peer-reviewed studies on Delhi&rsquo;s urban nanoparticles and
+            firecracker restrictions have been featured across <strong>48 English and Hindi news articles</strong>
+            (2023&ndash;2025), including <em>The Times of India</em>, <em>The Indian Express</em>,
+            <em>The Economic Times</em>, <em>Gulf News</em>, <em>Business Standard</em>, <em>Moneycontrol</em>,
+            <em>Dainik Jagran</em>, <em>Navbharat Times</em>, and <em>Hindustan</em>.
+          </p>
+        </div>
+
+        <div class="media-stats">
+          <div class="card media-stat-card">
+            <span class="media-stat-val">48</span>
+            <span class="media-stat-lbl">Verified News Articles</span>
+          </div>
+          <div class="card media-stat-card">
+            <span class="media-stat-val">4</span>
+            <span class="media-stat-lbl">Covered Journal Studies</span>
+          </div>
+          <div class="card media-stat-card">
+            <span class="media-stat-val">31 / 17</span>
+            <span class="media-stat-lbl">English / Hindi (&amp; Bilingual)</span>
+          </div>
+          <div class="card media-stat-card">
+            <span class="media-stat-val">19</span>
+            <span class="media-stat-lbl">Directly Naming Author</span>
+          </div>
+        </div>
+
+        <div class="pub-controls card">
+          <div class="search-wrap">
+            <label for="media-search" class="sr-only">Search media coverage by outlet, headline, study, or year</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="media-search" placeholder="Search media articles (e.g., Times of India, Dainik Jagran, Gulf News, cracker ban, infants)..." autocomplete="off" />
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group" role="group" aria-label="Filter media coverage by study">
+              <button type="button" class="media-study-btn active" data-study="all">All Studies (48)</button>
+              <button type="button" class="media-study-btn" data-study="study4">May 2025 &middot; Infant Risk (2)</button>
+              <button type="button" class="media-study-btn" data-study="study3">Jan 2025 &middot; Pedestrian Exposure (5)</button>
+              <button type="button" class="media-study-btn" data-study="study2">Oct 2024 &middot; Firecracker Ban (3)</button>
+              <button type="button" class="media-study-btn" data-study="study1">2023 &middot; Roadside UFP (38)</button>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter media coverage by language">
+              <button type="button" class="media-lang-btn active" data-lang="all">All Languages</button>
+              <button type="button" class="media-lang-btn" data-lang="english">English (31)</button>
+              <button type="button" class="media-lang-btn" data-lang="hindi">Hindi / Bilingual (17)</button>
+            </div>
+          </div>
+
+          <div class="media-bar-footer">
+            <p class="pub-count" id="media-count" aria-live="polite">Showing 12 selected highlights (48 total articles)</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="media-toggle-all">Show All 48 Articles</button>
+          </div>
+        </div>
+
+        <div id="media-list" class="media-grid"></div>
+
+        <div id="media-empty" class="empty-state hidden">
+          <p>No media articles match your current filter.</p>
+          <button type="button" class="btn btn-secondary" id="media-reset-filters">Reset Media Filters</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Academic Experience, Education & Teaching -->
-    <section class="section section-alt" id="experience">
+    <section class="section" id="experience">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Curriculum Vitae</span>
@@ -509,7 +586,7 @@
     </section>
 
     <!-- Awards, Memberships, Peer Review & Skills -->
-    <section class="section" id="service">
+    <section class="section section-alt" id="service">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Honors, Service &amp; Instrumentation</span>
@@ -587,7 +664,7 @@
     </section>
 
     <!-- Contact -->
-    <section class="section section-alt" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Contact &amp; Collaboration</span>

@@ -512,6 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initNavigation();
   initPublications();
+  initMediaCoverage();
   initAerosolCanvas();
 
   document.querySelectorAll(".copy-btn").forEach((btn) => {
@@ -527,3 +528,1051 @@ document.addEventListener("DOMContentLoaded", () => {
     yearNow.textContent = String(new Date().getFullYear());
   }
 });
+
+/* ---------- Media Coverage Data & Explorer ---------- */
+const MEDIA_ARTICLES = [
+  {
+    "id": 1,
+    "date": "27 May 2025",
+    "studyKey": "study4",
+    "studyShort": "May 2025 · Infant & Respiratory Risk",
+    "journal": "Air Quality, Atmosphere & Health (2025)",
+    "studyDoi": "https://doi.org/10.1007/s11869-024-01689-x",
+    "outlet": "The Times of India",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Fineprint of Pollution: Why Roadsides Tell a Toxic Tale",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://timesofindia.indiatimes.com/city/delhi/fineprint-of-pollution-why-roadsides-tell-a-toxic-tale/articleshow/121419995.cms",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 2,
+    "date": "27 May 2025",
+    "studyKey": "study4",
+    "studyShort": "May 2025 · Infant & Respiratory Risk",
+    "journal": "Air Quality, Atmosphere & Health (2025)",
+    "studyDoi": "https://doi.org/10.1007/s11869-024-01689-x",
+    "outlet": "Dainik Jagran (दैनिक जागरण)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "तीन माह के शिशु के फेफड़े तक पहुंच रहे हैं वायुमंडल में मौजूद सूक्ष्म कण",
+    "englishTranslation": "Micro-particles in the atmosphere are reaching the lungs of three-month-old infants (Dainik Jagran report on DTU study)",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://www.jagran.com/delhi/new-delhi-city-ncr-new-delhi-city-news-pollution-reaching-infants-lungs-dtu-report-23947992.html",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 3,
+    "date": "14 Jan 2025",
+    "studyKey": "study3",
+    "studyShort": "Jan 2025 · Pedestrian Exposure",
+    "journal": "Chemosphere, 366, 143470 (2024)",
+    "studyDoi": "https://doi.org/10.1016/j.chemosphere.2024.143470",
+    "outlet": "The Times of India",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Deep inside your lungs: Delhi roads expose pedestrians to millions of harmful nanoparticles daily",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://timesofindia.indiatimes.com/city/delhi/deep-inside-your-lungs-nanoparticles/articleshow/117213903.cms",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 4,
+    "date": "14 Jan 2025",
+    "studyKey": "study3",
+    "studyShort": "Jan 2025 · Pedestrian Exposure",
+    "journal": "Chemosphere, 366, 143470 (2024)",
+    "studyDoi": "https://doi.org/10.1016/j.chemosphere.2024.143470",
+    "outlet": "The Economic Times",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Capital trap: New study shows where in Delhi your lungs have least chance of escaping nanoparticles",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://economictimes.indiatimes.com/news/india/capital-trap-new-study-shows-where-in-delhi-your-lungs-have-least-chance-of-escaping-nanoparticles/articleshow/117227635.cms?from=mdr",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 5,
+    "date": "14 Jan 2025",
+    "studyKey": "study3",
+    "studyShort": "Jan 2025 · Pedestrian Exposure",
+    "journal": "Chemosphere, 366, 143470 (2024)",
+    "studyDoi": "https://doi.org/10.1016/j.chemosphere.2024.143470",
+    "outlet": "Navbharat Times (नवभारत टाइम्स)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली में पैदल चलने से सीधे फेफड़े पर खतरा, पॉल्युशन पर यह रिसर्च रिपोर्ट सच में डरावनी है",
+    "englishTranslation": "Walking in Delhi poses direct risk to lungs; this research report on pollution is truly alarming",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://navbharattimes.indiatimes.com/india/pedestrians-at-greater-risk-as-concentration-of-nano-particles-30-percent-higher-on-urban-roadsides-says-a-research-report/articleshow/117221423.cms",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 6,
+    "date": "14 Jan 2025",
+    "studyKey": "study3",
+    "studyShort": "Jan 2025 · Pedestrian Exposure",
+    "journal": "Chemosphere, 366, 143470 (2024)",
+    "studyDoi": "https://doi.org/10.1016/j.chemosphere.2024.143470",
+    "outlet": "The Indian Express",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticles from vehicular emissions pose significant health risks to Delhi residents, says study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://indianexpress.com/article/cities/delhi/delhi-pollution-vehicular-emissions-9778584/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 7,
+    "date": "14 Jan 2025",
+    "studyKey": "study3",
+    "studyShort": "Jan 2025 · Pedestrian Exposure",
+    "journal": "Chemosphere, 366, 143470 (2024)",
+    "studyDoi": "https://doi.org/10.1016/j.chemosphere.2024.143470",
+    "outlet": "Dainik Jagran (दैनिक जागरण)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "वायु प्रदूषण से सड़क के पास रहने वालों को सर्वाधिक रहता है खतरा",
+    "englishTranslation": "People living near roads face the highest risk from air pollution",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Print Edition"
+  },
+  {
+    "id": 8,
+    "date": "16 Oct 2024",
+    "studyKey": "study2",
+    "studyShort": "Oct 2024 · Firecracker Ban",
+    "journal": "Air Quality, Atmosphere & Health, 17, 1617–1627",
+    "studyDoi": "https://doi.org/10.1007/s11869-024-01532-3",
+    "outlet": "The Times of India",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Cracker ban led to 18% dip in nanoparticles in 2022: Study",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://timesofindia.indiatimes.com/city/delhi/significant-18-decrease-in-air-nanoparticles-due-to-cracker-ban-new-study-reveals/articleshow/114260189.cms",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 9,
+    "date": "16 Oct 2024",
+    "studyKey": "study2",
+    "studyShort": "Oct 2024 · Firecracker Ban",
+    "journal": "Air Quality, Atmosphere & Health, 17, 1617–1627",
+    "studyDoi": "https://doi.org/10.1007/s11869-024-01532-3",
+    "outlet": "The Indian Express",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Firecracker ban can reduce nanoparticle emissions by around 22%: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": true,
+    "url": "https://indianexpress.com/article/cities/delhi/firecracker-ban-reduce-nanoparticle-emissions-study-9623488/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 10,
+    "date": "15 Oct 2024",
+    "studyKey": "study2",
+    "studyShort": "Oct 2024 · Firecracker Ban",
+    "journal": "Air Quality, Atmosphere & Health, 17, 1617–1627",
+    "studyDoi": "https://doi.org/10.1007/s11869-024-01532-3",
+    "outlet": "Dainik Jagran (दैनिक जागरण)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "पटाख़ों पर प्रतिबन्ध से दिल्ली के प्रदूषण में आई कमी",
+    "englishTranslation": "Ban on firecrackers led to reduction in Delhi's pollution",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Print Edition"
+  },
+  {
+    "id": 11,
+    "date": "05 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "IANS (Indo-Asian News Service)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from vehicles in Delhi may raise health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://ianslive.in/nanoparticle-emissions-from-vehicles-in-delhi-may-raise-health-risks-study--20231004181506",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 12,
+    "date": "05 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Mid-day",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from vehicles in Delhi may raise health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://www.mid-day.com/lifestyle/health-and-fitness/article/nanoparticle-emissions-from-vehicles-in-delhi-may-raise-health-risks-study-23312642",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 13,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Gulf News",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from vehicles in Delhi may raise health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": true,
+    "url": "https://gulfnews.com/world/asia/india/nanoparticle-emissions-from-vehicles-in-delhi-may-raise-health-risks-study-1.1696428798372",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 14,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "The Times of India (Delhi)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "After lockdown, 35% rise in nanoparticle emissions",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://m.timesofindia.com/city/delhi/after-lockdown-35-rise-in-nanoparticle-emissions/articleshow/104150869.cms",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 15,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "The Times of India (Nagpur)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticles pose mega risk to Delhi",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "https://m.timesofindia.com/city/nagpur/nanoparticles-pose-mega-risk-to-delhi/articleshow/104140369.cms",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 16,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "CSIR-CRRI (Central Road Research Institute)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "After lockdown, 35% rise in nanoparticle emissions (CSIR-CRRI News Archive)",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 17,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "ET HealthWorld (The Economic Times)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from Delhi's transport sector could trigger significant health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "https://health.economictimes.indiatimes.com/news/industry/nanoparticle-emissions-from-delhis-transport-sector-could-trigger-significant-health-risks-study/104144493",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 18,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "News9 Live",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Delhi witnesses rise in nanoparticle emissions from transport sector that may lead to serious health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "https://www.news9live.com/health/delhi-witnesses-rise-in-nanoparticle-emissions-from-transport-sector-that-may-lead-to-serious-health-risks-study-2308001",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 19,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Business Standard",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from vehicles in Delhi pose health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://www.business-standard.com/india-news/nanoparticle-emissions-from-vehicles-in-delhi-pose-health-risks-study-123100300621_1.html",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 20,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "The Siasat Daily",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from vehicles in Delhi may raise health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://www.siasat.com/nanoparticle-emissions-from-vehicles-in-delhi-may-raise-health-risks-study-2712826/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 21,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Lokmat Times",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from vehicles in Delhi may raise health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://www.lokmattimes.com/international/nanoparticle-emissions-from-vehicles-in-delhi-may-raise-health-risks-study-1/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 22,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Janta Se Rishta",
+    "language": "Hindi / English",
+    "langGroup": "hindi",
+    "headline": "दिल्ली में वाहनों से निकलने वाले नैनोकणों से स्वास्थ्य जोखिम बढ़ सकता है: अध्ययन | Nanoparticle emissions from vehicles in Delhi may raise health risks",
+    "englishTranslation": "Nanoparticle emissions from vehicles in Delhi may raise health risks: Study",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://jantaserishta.com/science/nanoparticle-emissions-from-vehicles-in-delhi-may-raise-health-risks-study-2878868",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 23,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Dainik Bhaskar Live (Bhaskar Live)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from vehicles in Delhi may raise health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 24,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Glamsham",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Study: Nanoparticle emissions from vehicles in Delhi may raise health risks",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 25,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Amrit Vichar (अमृत विचार)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "Nanoparticle emissions from vehicles on Delhi roads may pose health risks: Study (Hindi body)",
+    "englishTranslation": "Nanoparticle emissions from vehicles on Delhi roads may pose health risks: Study",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 26,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Eastern Mirror Nagaland",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle Emissions From Vehicles in Delhi May Raise Health Risks — Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://easternmirrornagaland.com/nanoparticle-emissions-from-vehicles-in-delhi-may-raise-health-risks-study/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 27,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Jansatta (जनसत्ता)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली में वाहनों से नैनो-कण का उत्सर्जन स्वास्थ्य के लिए खतरा",
+    "englishTranslation": "Nanoparticle emissions from vehicles in Delhi are a threat to health",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Print Edition"
+  },
+  {
+    "id": 28,
+    "date": "04 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "MSN / LiveHindustan (English Translation)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Dangerous levels of nanoparticles have been found in the environment of Delhi",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 29,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Business Telegraph (Telegraph UK)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from Delhi's transport sector could trigger significant health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 30,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "PTI / Construction World",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Delhi transport sector could trigger significant health risk",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/delhi-transport-sector-could-trigger-significant-health-risk/45348",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 31,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "PTI Bhasha (पीटीआई भाषा)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली में सड़कों पर वाहनों से नैनोकण का उत्सर्जन स्वास्थ्य जोखिम पैदा कर सकता है: अध्ययन",
+    "englishTranslation": "Nanoparticle emissions from vehicles on Delhi roads may pose health risks: Study",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://bhasha.ptinews.com/news/national/542488.html",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 32,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Moneycontrol",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Delhi sees rise in nanoparticle emissions, researchers warn of serious health risks",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "https://www.moneycontrol.com/news/trends/health/delhi-sees-rise-in-nanoparticle-emissions-researchers-warn-of-serious-health-risks-11471171.html",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 33,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "The Indian Express",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "'Nanoparticles from vehicle fumes can cause acute illness': Study looks at 2021 Delhi data over two periods",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": true,
+    "url": "https://indianexpress.com/article/cities/delhi/nanoparticles-from-vehicle-fumes-can-cause-acute-illness-study-looks-at-2021-delhi-data-over-two-periods-8967313/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 34,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "The Economic Times",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from Delhi's transport sector could trigger significant health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "https://m.economictimes.com/news/india/nanoparticle-emissions-from-delhis-transport-sector-could-trigger-significant-health-risks-study/articleshow/104131175.cms",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 35,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "ET Auto (The Economic Times)",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from Delhi's transport sector could trigger significant health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 36,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Hindustan (हिन्दुस्तान)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली की हवा में नैनोकण का खतरनाक स्तर, वैज्ञानिकों ने किया आगाह, किन्हें ज्यादा जोखिम?",
+    "englishTranslation": "Dangerous level of nanoparticles in Delhi's air, scientists warn, who is at greater risk?",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": true,
+    "url": "https://www.livehindustan.com/ncr/story-delhi-pollution-news-dangerous-level-of-nanoparticle-in-delhi-air-scientists-warn-8796271.html",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 37,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "ThePrint Hindi (द प्रिंट हिन्दी)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली में सड़कों पर वाहनों से नैनोकण का उत्सर्जन स्वास्थ्य जोखिम पैदा कर सकता है: अध्ययन",
+    "englishTranslation": "Nanoparticle emissions from vehicles on Delhi roads may pose health risks: Study",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://hindi.theprint.in/india/nanoparticle-emissions-from-vehicles-on-delhi-roads-may-pose-health-risks-study/608728/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 38,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "NewsClick Hindi (न्यूज़क्लिक)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली में सड़कों पर वाहनों से नैनोकण का उत्सर्जन स्वास्थ्य जोखिम पैदा कर सकता है: अध्ययन",
+    "englishTranslation": "Nanoparticle emissions from vehicles on Delhi roads may pose health risks: Study",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 39,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Navbharat Times (नवभारत टाइम्स)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली की हवा में तैर रहा सांस का 'दुश्मन', जानें क्यों डरा रही ये नई स्टडी",
+    "englishTranslation": "An 'enemy' of breath is floating in Delhi's air; know why this new study is frightening",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://navbharattimes.indiatimes.com/metro/delhi/other-news/delhi-air-pollution-study-show-nanoparticle-emissions-from-vehicles-pose-health-risks/articleshow/104135338.cms",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 40,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "The Patriot",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Study Reveals Potential Health Risks Due to Nanoparticle Emissions from Delhi's Transportation Sector",
+    "englishTranslation": "",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://thepatriot.in/environment/study-reveals-potential-health-risks-due-to-nanoparticle-emissions-from-delhis-transportation-sector-41071",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 41,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Climate Samurai",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Delhi Grapples with Soaring Levels of Hazardous Nanoparticles in Urban Air: study",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "https://climatesamurai.com/2023/10/03/delhi-grapples-with-soaring-levels-of-hazardous-nanoparticles-in-urban-air-study/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 42,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Hindi Nav Samachar (नवसंचार समाचार)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली की शहरी हवा में नैनोकणों के बढ़ते स्तर की चेतावनी",
+    "englishTranslation": "Warning of rising levels of nanoparticles in Delhi's urban air",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "https://navsancharsamachar.com/%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80-%E0%A4%95%E0%A5%80-%E0%A4%B6%E0%A4%B9%E0%A4%B0%E0%A5%80-%E0%A4%B9%E0%A4%B5%E0%A4%BE-%E0%A4%AE%E0%A5%87%E0%A4%82-%E0%A4%A8%E0%A5%88%E0%A4%A8/",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 43,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "LatestLY Hindi (LatestLY हिन्दी)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "देश की खबरें | दिल्ली में सड़कों पर वाहनों से नैनोकण का उत्सर्जन स्वास्थ्य जोखिम पैदा कर सकता है: अध्ययन",
+    "englishTranslation": "National News | Nanoparticle emissions from vehicles on Delhi roads may pose health risks: Study",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 44,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Dynamite News (डाइनामाइट न्यूज़)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली में सड़कों पर वाहनों से नैनोकण का उत्सर्जन स्वास्थ्य जोखिम पैदा कर सकता है: अध्ययन",
+    "englishTranslation": "Nanoparticle emissions from vehicles on Delhi roads may pose health risks: Study",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://hindi.dynamitenews.com/story/nanoparticle-emissions-from-vehicles-on-delhi-roads-may-pose-health-risks-study",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 45,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "IBC24",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "दिल्ली में सड़कों पर वाहनों से नैनोकण का उत्सर्जन स्वास्थ्य जोखिम पैदा कर सकता है: अध्ययन",
+    "englishTranslation": "Nanoparticle emissions from vehicles on Delhi roads may pose health risks: Study",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "https://www.ibc24.in/country/nanoparticles-emissions-from-vehicles-on-roads-in-delhi-could-pose-health-risks-study-1764988.html",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 46,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "ETV Bharat",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from Delhi's transport sector could trigger significant health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "https://www.etvbharat.com/english/science-and-technology/nanoparticle-emissions-from-delhis-transport-sector-could-trigger-significant-health-risks/na20231003151528999999962",
+    "statusLabel": "Live Link"
+  },
+  {
+    "id": 47,
+    "date": "03 Oct 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "NewsDrum",
+    "language": "English",
+    "langGroup": "english",
+    "headline": "Nanoparticle emissions from Delhi's transport sector could trigger significant health risks: Study",
+    "englishTranslation": "",
+    "authorNamed": true,
+    "verificationNote": "Author named in article",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Archived / Expired Link"
+  },
+  {
+    "id": 48,
+    "date": "04 Aug 2023",
+    "studyKey": "study1",
+    "studyShort": "Aug–Oct 2023 · Roadside UFP Dynamics",
+    "journal": "Urban Climate, 51, 101625 (2023)",
+    "studyDoi": "https://doi.org/10.1016/j.uclim.2023.101625",
+    "outlet": "Dainik Jagran (दैनिक जागरण)",
+    "language": "Hindi",
+    "langGroup": "hindi",
+    "headline": "सड़कों के आसपास रहने वालों को नैनोपार्टिकल उत्सर्जन से खतरा",
+    "englishTranslation": "Risk from nanoparticle emissions to residents living near roads",
+    "authorNamed": false,
+    "verificationNote": "Research study coverage / wire",
+    "highlight": false,
+    "url": "",
+    "statusLabel": "Print Edition"
+  }
+];
+
+function initMediaCoverage() {
+  const listEl = document.getElementById("media-list");
+  const countEl = document.getElementById("media-count");
+  const emptyEl = document.getElementById("media-empty");
+  const searchEl = document.getElementById("media-search");
+  const studyBtns = document.querySelectorAll(".media-study-btn");
+  const langBtns = document.querySelectorAll(".media-lang-btn");
+  const toggleBtn = document.getElementById("media-toggle-all");
+  const resetBtn = document.getElementById("media-reset-filters");
+
+  if (!listEl) return;
+
+  const state = {
+    study: "all",
+    lang: "all",
+    query: "",
+    showAll: false
+  };
+
+  function createMediaCard(item) {
+    const card = document.createElement("article");
+    card.className = "card media-card";
+
+    const top = document.createElement("div");
+
+    const meta = document.createElement("div");
+    meta.className = "media-meta";
+
+    const dateSpan = document.createElement("span");
+    dateSpan.className = "media-date";
+    dateSpan.textContent = item.date;
+
+    const langSpan = document.createElement("span");
+    langSpan.className = `media-badge ${item.langGroup === "hindi" ? "media-badge-hi" : "media-badge-en"}`;
+    langSpan.textContent = item.language;
+
+    meta.append(dateSpan, langSpan);
+
+    if (item.authorNamed) {
+      const namedSpan = document.createElement("span");
+      namedSpan.className = "media-badge media-badge-named";
+      namedSpan.textContent = "Author Named";
+      meta.append(namedSpan);
+    }
+
+    const outletEl = document.createElement("div");
+    outletEl.className = "media-outlet";
+    outletEl.textContent = item.outlet;
+
+    const titleEl = document.createElement("h3");
+    titleEl.className = "media-headline";
+    titleEl.textContent = item.headline;
+
+    top.append(meta, outletEl, titleEl);
+
+    if (item.englishTranslation) {
+      const transEl = document.createElement("p");
+      transEl.className = "media-trans";
+      transEl.textContent = item.englishTranslation;
+      top.append(transEl);
+    }
+
+    const footer = document.createElement("div");
+    footer.className = "media-card-footer";
+
+    const studyLink = document.createElement("a");
+    studyLink.className = "media-study-link";
+    studyLink.href = item.studyDoi;
+    studyLink.target = "_blank";
+    studyLink.rel = "noopener noreferrer";
+    studyLink.textContent = `${item.studyShort} · Paper DOI ↗`;
+    footer.append(studyLink);
+
+    if (item.url) {
+      const readLink = document.createElement("a");
+      readLink.className = "btn btn-primary btn-sm";
+      readLink.href = item.url;
+      readLink.target = "_blank";
+      readLink.rel = "noopener noreferrer";
+      readLink.textContent = "Read Article ↗";
+      footer.append(readLink);
+    } else {
+      const archSpan = document.createElement("span");
+      archSpan.className = "media-archive-tag";
+      archSpan.textContent = item.statusLabel;
+      footer.append(archSpan);
+    }
+
+    card.append(top, footer);
+    return card;
+  }
+
+  function render() {
+    const q = state.query.trim().toLowerCase();
+    const hasFilter = state.study !== "all" || state.lang !== "all" || q.length > 0;
+
+    const matched = MEDIA_ARTICLES.filter((item) => {
+      const matchStudy = state.study === "all" || item.studyKey === state.study;
+      const matchLang = state.lang === "all" || item.langGroup === state.lang;
+      const matchQuery =
+        !q ||
+        item.outlet.toLowerCase().includes(q) ||
+        item.headline.toLowerCase().includes(q) ||
+        item.englishTranslation.toLowerCase().includes(q) ||
+        item.studyShort.toLowerCase().includes(q) ||
+        item.journal.toLowerCase().includes(q) ||
+        item.date.toLowerCase().includes(q);
+      return matchStudy && matchLang && matchQuery;
+    });
+
+    const displayed = !hasFilter && !state.showAll ? matched.filter((i) => i.highlight) : matched;
+
+    listEl.replaceChildren(...displayed.map(createMediaCard));
+
+    if (countEl) {
+      if (!hasFilter && !state.showAll) {
+        countEl.textContent = `Showing ${displayed.length} selected highlights (${MEDIA_ARTICLES.length} total articles)`;
+      } else {
+        countEl.textContent = `Showing ${displayed.length} of ${MEDIA_ARTICLES.length} media articles`;
+      }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("hidden", hasFilter);
+      toggleBtn.textContent = state.showAll ? "Show Highlights Only (12)" : `Show All ${MEDIA_ARTICLES.length} Articles`;
+    }
+
+    if (emptyEl) {
+      emptyEl.classList.toggle("hidden", displayed.length > 0);
+    }
+  }
+
+  studyBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      studyBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.study = btn.dataset.study || "all";
+      render();
+    });
+  });
+
+  langBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      langBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.lang = btn.dataset.lang || "all";
+      render();
+    });
+  });
+
+  if (searchEl) {
+    searchEl.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      state.showAll = !state.showAll;
+      render();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      state.study = "all";
+      state.lang = "all";
+      state.query = "";
+      state.showAll = false;
+      if (searchEl) searchEl.value = "";
+      studyBtns.forEach((b) => b.classList.toggle("active", b.dataset.study === "all"));
+      langBtns.forEach((b) => b.classList.toggle("active", b.dataset.lang === "all"));
+      render();
+    });
+  }
+
+  render();
+}
