@@ -6,6 +6,7 @@
 
 Department of Physics, Lund University · Lund Laser Centre (LLC) · Strategic Research Area MERGE
 
+[![Website](https://img.shields.io/badge/Website-Personal%20Site-0D9488?style=flat-square&logo=googlechrome&logoColor=white)](https://kanagaraj504.github.io/Kanagaraj504/)
 [![Lund University](https://img.shields.io/badge/Lund%20University-Research%20Portal-000080?style=flat-square&logo=academia&logoColor=white)](https://portal.research.lu.se/en/persons/kanagaraj-rajagopal)
 [![Google Scholar](https://img.shields.io/badge/Google%20Scholar-Profile-4285F4?style=flat-square&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=IwfWS-EAAAAJ&hl=en)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--1866--6073-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0003-1866-6073)
@@ -104,6 +105,7 @@ Active peer reviewer across **9 international journals**:
 
 I welcome research collaborations in aerosol physics, indoor and urban air exposure assessment, trace metal toxicology, and reproducible environmental data pipelines.
 
+- **Website:** [kanagaraj504.github.io/Kanagaraj504](https://kanagaraj504.github.io/Kanagaraj504/)
 - **Email:** [kanagaraj.rajagopal@fysik.lu.se](mailto:kanagaraj.rajagopal@fysik.lu.se)
 - **Research Portal:** [portal.research.lu.se/en/persons/kanagaraj-rajagopal](https://portal.research.lu.se/en/persons/kanagaraj-rajagopal)
 - **LinkedIn:** [linkedin.com/in/kanagaraj-rajagopal](https://www.linkedin.com/in/kanagaraj-rajagopal/)
